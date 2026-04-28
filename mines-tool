@@ -1,0 +1,176 @@
+{
+  "name": "Mines Signal Pro",
+  "short_name": "MinesPro",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="manifest" href="manifest.json">
+<meta charset="UTF-8">
+<title>Mines Pro Tool</title>
+
+<style>
+body {
+    margin: 0;
+    background: #0b1220;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+}
+
+/* HEADER */
+.header {
+    background: #111827;
+    padding: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* ONLINE */
+#online {
+    color: #22c55e;
+    margin: 10px;
+}
+
+/* GRID */
+#grid {
+    display: grid;
+    grid-template-columns: repeat(5, 70px);
+    gap: 12px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* CELL */
+.cell {
+    width: 70px;
+    height: 70px;
+    background: #1e293b;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    transition: 0.4s;
+}
+
+/* SAFE */
+.safe {
+    background: #2563eb;
+    box-shadow: 0 0 15px #2563eb;
+    transform: scale(1.05);
+}
+
+/* BUTTON */
+button {
+    padding: 12px 25px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+/* SELECT */
+select {
+    padding: 8px;
+    border-radius: 5px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">MINES SIGNAL PRO</div>
+
+<p id="online">Online: 120</p>
+
+<p id="timer">Next update in: 15:00</p>
+
+<p>Choose Safe Boxes:</p>
+
+<select id="safeCount">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+</select>
+
+<br>
+
+<button onclick="generateSafe()">Start Signal</button>
+
+<div id="grid"></div>
+
+<script>
+
+// SAFE GENERATOR
+function generateSafe() {
+    let grid = document.getElementById("grid");
+    let count = parseInt(document.getElementById("safeCount").value);
+
+    grid.innerHTML = "";
+
+    let safe = [];
+
+    while (safe.length < count) {
+        let r = Math.floor(Math.random() * 25);
+        if (!safe.includes(r)) safe.push(r);
+    }
+
+    for (let i = 0; i < 25; i++) {
+        let cell = document.createElement("div");
+        cell.className = "cell";
+
+        setTimeout(() => {
+            if (safe.includes(i)) {
+                cell.classList.add("safe");
+                cell.innerHTML = "⭐";
+            }
+        }, i * 50); // animation
+
+        grid.appendChild(cell);
+    }
+}
+
+// AUTO UPDATE 15 MIN
+setInterval(generateSafe, 900000);
+
+// TIMER
+let t = 900;
+setInterval(() => {
+    let m = Math.floor(t / 60);
+    let s = t % 60;
+
+    document.getElementById("timer").innerText =
+        "Next update in: " + m + ":" + (s < 10 ? "0" : "") + s;
+
+    t--;
+    if (t < 0) t = 900;
+}, 1000);
+
+// FAKE ONLINE USERS
+setInterval(() => {
+    let num = 100 + Math.floor(Math.random() * 50);
+    document.getElementById("online").innerText = "Online: " + num;
+}, 5000);
+
+</script>
+
+</body>
+</html>
